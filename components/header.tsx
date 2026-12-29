@@ -1,5 +1,6 @@
 "use client"; // Keep this! We need it for useState and useTheme
 
+import PaletteSwitch from "./palette-switch";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -17,6 +18,7 @@ interface HeaderProps {
 
 
 const navigation = [
+  { name: "Wall art", href: "/wallpaper" },
   { name: "Signage", href: "/category/outdoor-signage" },
   { name: "Corporate", href: "/category/corporate-stationery" },
   { name: "Premium", href: "/category/premium-acrylic" },
@@ -25,18 +27,23 @@ const navigation = [
 ];
 
 // 2. Accept the user prop here! DO NOT call getUserSession() inside this file.
-export function Header({ user }: HeaderProps) {
+export function Header() {
+  const [user,setUser] = useState<HeaderProps["user"]>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const router = useRouter(); 
 
   useEffect(() => {
     setMounted(true);
+    const refresh = () => fetch('/api/auth/session',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(setUser).catch(()=>setUser(null))
+    refresh()
+    window.addEventListener('session-updated',refresh)
+    return ()=>window.removeEventListener('session-updated',refresh)
   }, []);
 
-  const effectiveTheme = mounted && theme !== "system" ? theme : "light";
+  const effectiveTheme = mounted ? resolvedTheme : "light";
   const isDark = effectiveTheme === "dark";
 
   // 3. Create the logout function
@@ -48,7 +55,7 @@ export function Header({ user }: HeaderProps) {
 
       if (response.ok) {
         // Send them to the login page (or home page)
-        router.push('/login'); 
+        setUser(null); router.push('/login'); 
         // Force the server to re-render the layout and hide the user's name
         router.refresh(); 
       }
@@ -62,15 +69,11 @@ export function Header({ user }: HeaderProps) {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 lg:px-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <span className="font-serif text-4xl font-normal tracking-tight bg-transparent  rounded ">
-            <span className="text-[#362F8F] dark:text-blue-400">S</span>
-            <span className="text-red-500">B</span>
-            <span className="text-[#362F8F] dark:text-blue-400">A</span>
-          </span>
+          <span className="brand"><img src="/princorr/mark.svg" alt="" width="31" height="31"/>Princorr</span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex lg:gap-x-8">
+        <div className="hidden lg:flex lg:gap-x-5">
           {navigation.map((item) => (
             <Link
               key={item.name}
@@ -84,21 +87,22 @@ export function Header({ user }: HeaderProps) {
         </div>
 
         {/* Right side actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <PaletteSwitch />
           {/* Search */}
-          <div className="relative hidden sm:block">
+          <div className="relative hidden xl:block">
             <div className={cn("flex items-center transition-all duration-300", searchOpen ? "w-64" : "w-10")}>
               {searchOpen && (
                 <Input
                   type="text"
-                  placeholder="Search signage, vinyl..."
+                  placeholder="Search wall art…" onKeyDown={e=>{if(e.key==="Enter"){const path="/wallpaper?q="+encodeURIComponent(e.currentTarget.value); if(location.pathname==="/wallpaper"){history.replaceState(null,"",path);window.dispatchEvent(new Event("wall-search"))}else router.push(path);setMobileMenuOpen(false);setSearchOpen(false)}}}
                   className="pr-10 bg-secondary border-0"
                   autoFocus
                   onBlur={() => setSearchOpen(false)}
                 />
               )}
               <button
-                onClick={() => setSearchOpen(!searchOpen)}
+                aria-label="Search wall art" onClick={() => setSearchOpen(!searchOpen)}
                 className={cn("p-2 rounded-full hover:bg-secondary transition-colors", searchOpen && "absolute right-0")}
               >
                 <Search className="h-5 w-5 text-muted-foreground" />
@@ -110,8 +114,8 @@ export function Header({ user }: HeaderProps) {
           <Button
             variant="ghost"
             size="sm"
-            className="hidden sm:inline-flex p-2 rounded-full hover:bg-secondary transition-colors"
-            onClick={() => setTheme(isDark ? "light" : "dark")}
+            className="inline-flex p-2 rounded-full hover:bg-secondary transition-colors"
+            aria-label="Toggle dark mode" onClick={() => setTheme(isDark ? "light" : "dark")}
           >
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
@@ -138,7 +142,7 @@ export function Header({ user }: HeaderProps) {
           {/* Mobile menu button */}
           <button
             className="lg:hidden p-2 rounded-full hover:bg-secondary transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Menu" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -146,12 +150,12 @@ export function Header({ user }: HeaderProps) {
       </nav>
 
       {/* Mobile menu */}
-      <div className={cn("lg:hidden overflow-hidden transition-all duration-300", mobileMenuOpen ? "max-h-96" : "max-h-0")}>
+      <div className={cn("lg:hidden overflow-hidden transition-all duration-300", mobileMenuOpen ? "max-h-[82vh] overflow-y-auto" : "max-h-0 invisible")}>
         <div className="px-4 py-4 space-y-2 bg-background border-t border-border">
           {/* Mobile search */}
           <div className="relative mb-4">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input type="text" placeholder="Search signage, vinyl..." className="pl-10 bg-secondary border-0" />
+            <Input type="text" placeholder="Search wall art…" onKeyDown={e=>{if(e.key==="Enter"){const path="/wallpaper?q="+encodeURIComponent(e.currentTarget.value); if(location.pathname==="/wallpaper"){history.replaceState(null,"",path);window.dispatchEvent(new Event("wall-search"))}else router.push(path);setMobileMenuOpen(false);setSearchOpen(false)}}} className="pl-10 bg-secondary border-0" />
           </div>
 
           {navigation.map((item) => (

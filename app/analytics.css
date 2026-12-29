@@ -1,0 +1,68 @@
+.analytics-consent {
+  position: fixed;
+  z-index: 55;
+  left: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(400px, calc(100% - 32px));
+  padding: 14px 16px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 27px #13102429;
+  font-size: 13px;
+}
+.analytics-consent div {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  justify-content: flex-end;
+}
+.analytics-consent button {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+.analytics-consent button:last-child {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.traffic-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
+  gap: 10px;
+  margin: 24px 0;
+}
+.traffic-totals div {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--card);
+}
+.traffic-totals dd {
+  font: 700 25px var(--display);
+  margin-top: 5px;
+}
+.traffic-table {
+  overflow-x: auto;
+  margin-top: 15px;
+}
+.traffic-table table {
+  text-align: left;
+  border-collapse: collapse;
+  min-width: 620px;
+  width: 100%;
+}
+.traffic-table td,
+.traffic-table th {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+}
+.traffic-report li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}

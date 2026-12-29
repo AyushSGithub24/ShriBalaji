@@ -1,4 +1,4 @@
-"use client";
+
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -6,11 +6,11 @@ import { categories } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
 const categoryImages: Record<string, string> = {
-  "outdoor-signage": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-  "corporate-stationery": "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=800&q=80",
-  "premium-acrylic": "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80",
-  "interior-decor": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80",
-  "recognition-events": "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&q=80",
+  "outdoor-signage": "/princorr/photo-1558618666-fcd25c85cd64.webp",
+  "corporate-stationery": "/princorr/photo-1586075010923-2dd4570fb338.webp",
+  "premium-acrylic": "/princorr/photo-1557804506-669a67965ba0.webp",
+  "interior-decor": "/princorr/photo-1586023492125-27b2c045efd7.webp",
+  "recognition-events": "/princorr/photo-1567427017947-545c5f8d16ad.webp",
 };
 
 export function CategoryGrid() {
@@ -48,12 +48,7 @@ export function CategoryGrid() {
             >
               {/* Background image */}
               <div className="absolute inset-0">
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                  style={{
-                    backgroundImage: `url(${categoryImages[category.slug]})`,
-                  }}
-                />
+                <img loading="lazy" alt="" src={categoryImages[category.slug]} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
               </div>
 

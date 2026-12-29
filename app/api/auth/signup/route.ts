@@ -1,66 +1,61 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db"; 
-import { users } from "@/lib/schema";
-import { eq } from "drizzle-orm";
 import bcrypt from "bcrypt";
-import { signupSchema } from "@/lib/validations";  
+import { accountsAvailable, createAccount } from "@/lib/customer-accounts";
+import { signupSchema } from "@/lib/validations";
 
 export async function POST(req: Request) {
+  const origin = new URL(req.url).origin;
+  if (req.headers.get("origin") !== origin)
+    return NextResponse.json(
+      { message: "Invalid sign-up request." },
+      { status: 403 },
+    );
+  if (!accountsAvailable(origin))
+    return NextResponse.json(
+      { message: "Email registration is currently unavailable." },
+      { status: 503 },
+    );
   try {
-    // 1. Parse the incoming JSON body
-    const body = await req.json();
-
-    // 2. Validate the input using your Zod schema
-    const result = signupSchema.safeParse(body);
-    
-    if (!result.success) {
-      // Return 400 Bad Request with the specific Zod errors
+    const result = signupSchema.safeParse(await req.json());
+    if (!result.success)
       return NextResponse.json(
-        { message: "Invalid input", errors: result.error.flatten().fieldErrors },
-        { status: 400 }
+        {
+          message: "Check your details.",
+          errors: result.error.flatten().fieldErrors,
+        },
+        { status: 400 },
       );
-    }
-
-    const { email, name, password,phoneNumber } = result.data;
-
-    // 3. Check if a user with this email already exists
-    const existingUser = await db
-      .select()
-      .from(users)
-      .where(eq(users.email, email))
-      .limit(1);
-
-    if (existingUser.length > 0) {
+    const { email, name, phoneNumber, password } = result.data;
+    if (Buffer.byteLength(password, "utf8") > 72)
       return NextResponse.json(
-        { message: "User with this email already exists" },
-        { status: 409 } // 409 Conflict
+        { message: "Use a password no longer than 72 bytes." },
+        { status: 400 },
       );
-    }
-
-    // 4. Hash the password
- 
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    // 5. Insert the new user into the database
-    await db.insert(users).values({
-      name,
-      email,
-      phoneNumber,
-      passwordHash: hashedPassword,
-      role: 'CUSTOMER', // Defaulting to CUSTOMER from your schema
-    });
-
-    // 6. Return a success response
+    const created = await createAccount(
+      {
+        email: email.trim().toLowerCase(),
+        name,
+        phoneNumber,
+        passwordHash: await bcrypt.hash(password, 10),
+      },
+      origin,
+    );
+    if (!created)
+      return NextResponse.json(
+        { message: "An account already uses that email." },
+        { status: 409 },
+      );
     return NextResponse.json(
       { message: "User created successfully" },
-      { status: 201 }
+      { status: 201 },
     );
-
-  } catch (error) {
-    console.error("Signup error:", error);
+  } catch {
     return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
+      {
+        message:
+          "Could not create an account. Check that the account database is ready.",
+      },
+      { status: 503 },
     );
   }
 }

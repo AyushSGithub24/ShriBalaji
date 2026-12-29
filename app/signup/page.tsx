@@ -71,10 +71,10 @@ export default function SignupPage() {
               </span>
               <div className="space-y-4">
                 <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                  Create your SBA account
+                  Create your Princorr account
                 </h1>
                 <p className="max-w-xl text-base leading-7 text-muted-foreground">
-                  Sign up to request custom signage, track orders, and access dedicated support from Shri Balaji Advertising & Marketing.
+                  Sign up to request custom signage, track orders, and access dedicated support from Princorr.
                 </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -93,7 +93,7 @@ export default function SignupPage() {
               <div className="space-y-6">
                 <div className="space-y-2">
                   <CardTitle className="text-2xl">Create a new account</CardTitle>
-                  <CardDescription>Complete the form below to join the SBA customer portal.</CardDescription>
+                  <CardDescription>Complete the form below to join the Princorr customer portal.</CardDescription>
                 </div>
 
                 {/* Display Server Errors (e.g., Email already in use) */}

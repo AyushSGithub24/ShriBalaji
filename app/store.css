@@ -1,0 +1,357 @@
+.store-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+.store-header nav,
+.shop-index,
+.award-shop {
+  max-width: 1440px;
+  margin: auto;
+  padding-inline: 5%;
+}
+.store-header nav,
+.all-link,
+.tools,
+.quick,
+.findbar,
+.shortcuts,
+.index-title,
+.index-title label,
+.index-tabs,
+.caption,
+.bag-icon {
+  display: flex;
+  align-items: center;
+}
+.store-header nav {
+  height: 72px;
+  gap: 3vw;
+  font-size: 14px;
+  font-weight: 650;
+}
+.all-link {
+  gap: 6px;
+}
+.all-link svg:first-child {
+  display: none;
+}
+.quick {
+  gap: 2.1vw;
+}
+.tools {
+  margin-left: auto;
+  gap: 10px;
+}
+.tools > button,
+.tools > a {
+  padding: 7px;
+}
+.bag-icon {
+  position: relative;
+}
+.bag-icon b {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  position: absolute;
+  right: -3px;
+  top: 0;
+  border-radius: 20px;
+  padding: 0 4px;
+  font-size: 10px;
+}
+.store-header a:hover,
+.store-header button:hover,
+.stock a:hover h2 {
+  color: var(--accent);
+}
+.product-menu,
+.store-bag {
+  background: var(--background);
+  color: var(--foreground);
+  max-width: none;
+  max-height: 100dvh;
+}
+.product-menu {
+  width: 100%;
+  margin: 0 auto auto;
+  max-height: 90dvh;
+}
+.product-menu > div {
+  max-width: 1440px;
+  margin: auto;
+  padding: 18px 5% 36px;
+}
+.product-menu::backdrop,
+.store-bag::backdrop {
+  background: #1118;
+}
+.findbar {
+  gap: 15px;
+  padding: 12px 0 22px;
+  border-bottom: 1px solid var(--border);
+}
+.findbar input {
+  font-size: 18px;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+}
+.shortcuts {
+  gap: 24px;
+  padding: 22px 0;
+}
+.directory {
+  columns: 4;
+  column-gap: 30px;
+}
+.directory section {
+  break-inside: avoid;
+  padding: 0 0 20px;
+}
+.directory a {
+  display: block;
+  font-weight: 500;
+  padding: 6px 0;
+}
+.directory .group-link {
+  color: var(--accent);
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+.store-bag {
+  width: min(100%, 440px);
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  padding: 25px;
+  overflow-wrap: anywhere;
+}
+.store-bag h2 {
+  font: 700 30px var(--display);
+}
+.store-bag h3 {
+  font-size: 19px;
+  margin-top: 20px;
+}
+.store-bag p {
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 20px 0;
+}
+.store-bag a.pc-btn {
+  color: var(--primary-foreground);
+}
+.shop-index {
+  padding-top: 116px;
+  padding-bottom: 70px;
+}
+.index-title,
+.caption {
+  justify-content: space-between;
+}
+.index-title h1,
+.award-shop h1,
+.studio-top h1 {
+  font: 700 clamp(36px, 4.3vw, 62px)/1.05 var(--display);
+  letter-spacing: -0.065em;
+}
+.index-title sup {
+  font: 600 14px Manrope;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+  vertical-align: top;
+  top: 0.35em;
+}
+.index-title label {
+  font-weight: 650;
+  gap: 8px;
+  font-size: 14px;
+}
+.index-title select {
+  background: var(--background);
+  cursor: pointer;
+}
+.index-tabs {
+  gap: 30px;
+  border-bottom: 1px solid var(--border);
+  overflow: auto;
+  scrollbar-width: none;
+  margin: 16px 0 28px;
+  white-space: nowrap;
+}
+.index-tabs > * {
+  font-weight: 650;
+  font-size: 14px;
+  padding: 15px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted-foreground);
+}
+.index-tabs [aria-pressed="true"],
+.index-tabs [aria-current="page"] {
+  border-color: var(--accent);
+  color: var(--foreground);
+}
+.stock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 38px 1.45vw;
+}
+.stock-photo {
+  border-radius: calc(var(--radius) * 0.7);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--secondary);
+  display: grid;
+  place-items: center;
+}
+.stock-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.print-shot {
+  background: linear-gradient(145deg, #c6b6a3, #eee6d9 60%, #cfc4b4);
+  position: relative;
+}
+.print-shot img {
+  width: 61%;
+  height: auto;
+  aspect-ratio: 3/4;
+  box-shadow:
+    3px 4px 6px #28130038,
+    7px 12px 17px #28130039;
+}
+.stock a:hover img {
+  transform: scale(1.04);
+}
+.caption {
+  align-items: start;
+  padding-top: 14px;
+  gap: 5px;
+}
+.caption h2 {
+  font: 650 19px/1.2 var(--display);
+  letter-spacing: -0.035em;
+}
+.caption span {
+  display: block;
+  font-size: 13px;
+  margin-top: 6px;
+  color: var(--muted-foreground);
+}
+.caption svg {
+  flex: none;
+  margin-top: 2px;
+}
+@media (max-width: 1080px) {
+  .quick a:nth-last-child(-n + 2) {
+    display: none;
+  }
+  .stock {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .directory {
+    columns: 3;
+  }
+}
+@media (max-width: 800px) {
+  .quick {
+    display: none;
+  }
+  .directory {
+    columns: 2;
+  }
+  .tools {
+    gap: 2px;
+  }
+  .store-header nav {
+    gap: 15px;
+  }
+  .shop-index {
+    padding-top: 96px;
+  }
+  .index-tabs {
+    gap: 22px;
+    margin: 8px 0 20px;
+  }
+  .stock {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 14px;
+  }
+  .caption h2 {
+    font-size: 16px;
+  }
+  .caption span {
+    font-size: 12px;
+  }
+  .caption svg {
+    width: 15px;
+  }
+  .index-title label {
+    font-size: 12px;
+  }
+  .index-title {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .directory a {
+    font-size: 14px;
+    padding: 9px 0;
+  }
+}
+@media (max-width: 550px) {
+  .all-link {
+    order: -1;
+  }
+  .all-link span,
+  .all-link svg:last-child {
+    display: none;
+  }
+  .all-link svg:first-child {
+    display: block;
+  }
+  .store-header nav {
+    gap: 9px;
+    height: 64px;
+    padding-inline: 3%;
+  }
+  .store-header .brand {
+    font-size: 24px;
+  }
+  .brand img {
+    width: 25px;
+  }
+  .tools > button,
+  .tools > a,
+  .tools > label {
+    padding: 5px;
+  }
+  .directory {
+    column-gap: 15px;
+  }
+  .shortcuts {
+    gap: 18px;
+    font-size: 13px;
+  }
+  .findbar input {
+    font-size: 16px;
+  }
+  .index-title h1 {
+    font-size: 30px;
+  }
+  .index-tabs > * {
+    font-size: 13px;
+  }
+  .caption {
+    padding-top: 10px;
+  }
+  .index-title label svg {
+    display: none;
+  }
+  .index-title sup {
+    font-size: 11px;
+  }
+}

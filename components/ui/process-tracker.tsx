@@ -117,7 +117,7 @@ export function ProcessTracker() {
         <div className="rounded-2xl border border-border bg-card p-6 lg:p-8">
           {activeStep === 1 && (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {steps[0].options?.map((option) => (
+              {(steps[0].options as string[]).map((option) => (
                 <div
                   key={option}
                   className="group cursor-pointer rounded-xl border border-border bg-secondary p-6 text-center transition-all hover:border-primary hover:shadow-lg hover:shadow-primary/10"

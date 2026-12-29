@@ -1,4 +1,5 @@
 "use client";
+import ProductGuide from "./product-guide"
 
 import { useState } from "react";
 import Image from "next/image";
@@ -58,7 +59,7 @@ export function ProductConfigurator({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
       {/* Image gallery */}
-      <div className="space-y-4">
+      <div className="space-y-4 lg:sticky lg:top-24 self-start">
         {/* Main image */}
         <div className="aspect-square relative rounded-2xl overflow-hidden bg-secondary">
           <Image
@@ -66,6 +67,7 @@ export function ProductConfigurator({
             alt={product.name}
             fill
             className="object-cover"
+            sizes="(min-width: 1024px) 560px, 95vw"
             priority
           />
         </div>
@@ -87,6 +89,7 @@ export function ProductConfigurator({
                 <Image
                   src={image}
                   alt={`${product.name} view ${index + 1}`}
+                  sizes="80px"
                   fill
                   className="object-cover"
                 />
@@ -354,15 +357,17 @@ export function ProductConfigurator({
             size="lg"
             className="w-full"
             disabled={!isConfigComplete}
+            onClick={()=>{const summary=[product.name,...Object.entries(selections).map(([key,value])=>key+": "+value),"Design: "+designPath,needsInstallation?"Installation requested":"",uploadedFile?"Artwork available separately":""].filter(Boolean).join("\n");window.location.href="https://wa.me/919818697349?text="+encodeURIComponent(summary)}}
           >
-            {isConfigComplete ? "Get Quote" : "Complete Configuration"}
+            {isConfigComplete ? "Request quote on WhatsApp" : "Complete Configuration"}
           </Button>
 
           <p className="text-xs text-center text-muted-foreground">
-            We will contact you within 24 hours with a detailed quote
+            Review your request in WhatsApp before sending. Attach artwork separately.
           </p>
         </div>
-      </div>
+<ProductGuide description={product.description} options={product.filters.filter(f=>["Material","Type","Paper GSM","Finish","Vinyl Type"].includes(f.label)).flatMap(f=>f.options)} active={selections.Material||selections.Type||selections["Vinyl Type"]||selections.Finish} extra={product.slug==="acrylic-molding"?"Acrylic is a rigid plastic. The millimetre measurement is the thickness of the sheet.":""}/>
+</div>
     </div>
   );
 }

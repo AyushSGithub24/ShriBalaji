@@ -1,3 +1,7 @@
+import { stock } from "@/lib/stock";
+import Standard from "@/components/standard";
+import PrintEditor from "@/components/print-editor";
+import { rates } from "@/lib/print-rates";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -11,67 +15,75 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
-  
+  const item = (await stock()).find(
+    (p) => p.slug === slug && p.kind !== "award",
+  );
+  const product = item
+    ? {
+        ...getProductBySlug(slug)!,
+        name: item.name,
+        description: item.description,
+        categorySlug: item.section,
+      }
+    : undefined;
+
   if (!product) {
     return {
-      title: "Product Not Found | SBA Signage",
+      title: "Product Not Found | Princorr",
     };
   }
 
   return {
-    title: `${product.name} | SBA Signage`,
+    title: `${product.name} | Princorr`,
     description: product.description,
     openGraph: {
-      title: `${product.name} - ${product.category} | SBA Signage`,
+      title: `${product.name} - ${product.categorySlug} | Princorr`,
       description: product.description,
     },
   };
 }
 
-export function generateStaticParams() {
-  const products = getAllProducts();
-  return products.map((product) => ({
-    slug: product.slug,
-  }));
-}
-
-const productImages: Record<string, string[]> = {
-  "flex-banners": [
-    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-    "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80",
-    "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
-  ],
-  "standees": [
-    "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80",
-    "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
-  ],
-  "3d-letters": [
-    "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80",
-    "https://images.unsplash.com/photo-1580893246395-52aead8960dc?w=800&q=80",
-  ],
-  "trophies": [
-    "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&q=80",
-    "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80",
-  ],
-};
-
 export default async function ProductPage({ params }: PageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const item = (await stock()).find(
+    (p) => p.slug === slug && p.kind !== "award",
+  );
+  const product = item
+    ? {
+        ...getProductBySlug(slug)!,
+        name: item.name,
+        description: item.description,
+        categorySlug: item.section,
+      }
+    : undefined;
 
   if (!product) {
     notFound();
   }
 
-  const images = productImages[product.slug] || [
-    "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80",
-  ];
+  if (!item) notFound();
+  if (item.kind === "standard" && item.price > 0) return <Standard p={item} />;
+  if (item.card)
+    return (
+      <PrintEditor
+        key={slug}
+        card={item.card}
+        tiers={item.tiers}
+        packSize={item.pack}
+        slug={slug}
+        name={product.name}
+        description={product.description}
+        category={product.categorySlug}
+      />
+    );
+  const images = [item.image];
 
   return (
-    <> 
+    <>
       <main className="pt-20">
         {/* Breadcrumb */}
         <div className="border-b border-border">
@@ -96,8 +108,15 @@ export default async function ProductPage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Product content */}
-        <section className="py-8 lg:py-16">
+        {product.slug === "trophies" && (
+          <Link
+            className="mx-auto block max-w-7xl px-6 pt-5 font-bold text-accent"
+            href="/awards/crystal-star"
+          >
+            Personalise a trophy with your name →
+          </Link>
+        )}
+        <section className="py-6 lg:py-9">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <Link
               href={`/category/${product.categorySlug}`}
@@ -107,10 +126,13 @@ export default async function ProductPage({ params }: PageProps) {
               Back to {product.category}
             </Link>
 
-            <ProductConfigurator product={product} images={images} />
+            <ProductConfigurator
+              product={{ ...product, filters: item.filters }}
+              images={images}
+            />
           </div>
         </section>
-      </main> 
+      </main>
     </>
   );
 }

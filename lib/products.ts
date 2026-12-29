@@ -31,6 +31,25 @@ export const categories: Category[] = [
     image: "/images/categories/outdoor.jpg",
     primaryFilters: ["Material", "Size (ft)", "Weatherproofing"],
     products: [
+{
+  "id": "signboards",
+  "slug": "signboards",
+  "name": "Custom Signboards",
+  "categorySlug": "outdoor-signage",
+  "category": "Outdoor & Signage",
+  "description": "Design a shop sign with your own logo and lettering.",
+  "image": "/princorr/signboards.webp",
+  "filters": [
+    {
+      "label": "Stock",
+      "options": [
+        "Sunboard",
+        "ACP",
+        "Acrylic"
+      ]
+    }
+  ]
+},
       {
         id: "flex-banners",
         name: "Flex Banners",
@@ -125,6 +144,25 @@ export const categories: Category[] = [
     image: "/images/categories/corporate.jpg",
     primaryFilters: ["Paper GSM", "Finish (Matte/Gloss)"],
     products: [
+{
+  "id": "visiting-cards",
+  "slug": "visiting-cards",
+  "name": "Visiting Cards",
+  "categorySlug": "corporate-stationery",
+  "category": "Corporate & Stationery",
+  "description": "Personalised business cards in packs of 100.",
+  "image": "/princorr/visiting-cards.webp",
+  "filters": [
+    {
+      "label": "Stock",
+      "options": [
+        "300 GSM",
+        "350 GSM",
+        "400 GSM"
+      ]
+    }
+  ]
+},
       {
         id: "certificates",
         name: "Certificates",

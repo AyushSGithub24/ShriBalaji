@@ -5,9 +5,9 @@ import { ContactForm } from "@/components/contact-form";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact Us | SBA Signage",
+  title: "Contact Us | Princorr",
   description:
-    "Get in touch with SBA Signage for premium signage and printing solutions. Request a quote or schedule a consultation.",
+    "Get in touch with Princorr for premium signage and printing solutions. Request a quote or schedule a consultation.",
 };
 
 const CONTACT_NUMBER = "+91 9818697349";

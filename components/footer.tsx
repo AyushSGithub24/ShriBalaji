@@ -1,30 +1,30 @@
 import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
+import { AnalyticsSettings } from "./shop-analytics";
 
 const footerLinks = {
   Products: [
+    { name: "Wall art", href: "/wallpaper" },
     { name: "Outdoor Signage", href: "/category/outdoor-signage" },
     { name: "Corporate Stationery", href: "/category/corporate-stationery" },
     { name: "Premium Acrylic", href: "/category/premium-acrylic" },
     { name: "Interior Decor", href: "/category/interior-decor" },
     { name: "Recognition & Events", href: "/category/recognition-events" },
   ],
-  Services: [
-    { name: "Custom Design", href: "/services/custom-design" },
-    { name: "AI Designer", href: "/services/ai-designer" },
-    { name: "Installation", href: "/services/installation" },
-    { name: "Bulk Orders", href: "/services/bulk-orders" },
+  Studio: [
+    { name: "Build a wall", href: "/wallpaper/studio" },
+    { name: "Business & Event Printing", href: "/business-printing" },
+    { name: "All products", href: "/shop" },
   ],
-  Company: [
-    { name: "About Us", href: "/about" },
+  Account: [
+    { name: "Login", href: "/login" },
+    { name: "Sign up", href: "/signup" },
+  ],
+  Help: [
     { name: "Contact", href: "/contact" },
-    { name: "Careers", href: "/careers" },
-    { name: "Blog", href: "/blog" },
-  ],
-  Legal: [
-    { name: "Privacy Policy", href: "/privacy" },
-    { name: "Terms of Service", href: "/terms" },
-    { name: "Refund Policy", href: "/refunds" },
+    { name: "Track order", href: "/track" },
+    { name: "Shipping policy", href: "/shipping-policy" },
+    { name: "Replacement policy", href: "/replacement-policy" },
   ],
 };
 
@@ -36,15 +36,14 @@ export function Footer() {
           {/* Brand column */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <span className="font-serif text-4xl font-normal tracking-tight bg-transparent  rounded dark:bg-transparent">
-            <span className="text-[#362F8F] dark:text-blue-400">S</span>
-            <span className="text-red-500">B</span>
-            <span className="text-[#362F8F] dark:text-blue-400">A</span>
-          </span>
+              <span className="brand">
+                <img src="/princorr/mark.svg" alt="" width="31" height="31" />
+                Princorr
+              </span>
             </Link>
             <p className="text-sm text-muted-foreground mb-5 max-w-xs">
-              Shri Balaji Advertising & Marketing - Your trusted partner for
-              premium signage and corporate branding solutions in Noida.
+              Princorr - Your trusted partner for premium signage and corporate
+              branding solutions in Noida.
             </p>
             <div className="space-y-2">
               <div className="flex items-center gap-3 text-sm">
@@ -59,7 +58,7 @@ export function Footer() {
               <div className="flex items-center gap-3 text-sm">
                 <Mail className="h-5 w-5 text-primary shrink-0" />
                 <a
-                  href="mailto:shribalji136@gmail.comm"
+                  href="mailto:shribalaji136@gmail.com"
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
                   shribalaji136@gmail.com
@@ -95,11 +94,12 @@ export function Footer() {
               Serving Noida, Greater Noida & Delhi NCR
             </h4>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Shri Balaji Advertising & Marketing specializes in industrial signages for Sector 62, 63, and corporate branding for 
-              Expressway Tech Parks. We serve businesses across Noida, Greater Noida, Ghaziabad, 
-              and the entire Delhi NCR region. Our in-house manufacturing facility in Sector-10 
-              ensures quick turnaround times and consistent quality for all your signage, 
-              printing, and branding needs.
+              Princorr specializes in industrial signages for Sector 62, 63, and
+              corporate branding for Expressway Tech Parks. We serve businesses
+              across Noida, Greater Noida, Ghaziabad, and the entire Delhi NCR
+              region. Our in-house manufacturing facility in Sector-10 ensures
+              quick turnaround times and consistent quality for all your
+              signage, printing, and branding needs.
             </p>
           </div>
         </div>
@@ -107,7 +107,8 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} SBA (Shri Balaji Advertising & Marketing). All rights reserved.
+            &copy; {new Date().getFullYear()} Princorr. All rights reserved.{" "}
+            <AnalyticsSettings />
           </p>
           <div className="flex items-center gap-6">
             <a
