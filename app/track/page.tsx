@@ -57,6 +57,13 @@ export default async function TrackPage({
       {session ? (
         <>
           <h2>My orders</h2>
+          {!session.userId.startsWith("google:") && (
+            <p className="mb-4">
+              <a href="/api/auth/google?link=1&next=%2Ftrack">
+                Link Google sign-in
+              </a>
+            </p>
+          )}
           <nav className="flex flex-wrap gap-2 mb-4" aria-label="Filter orders">
             {filters.map((filter) => (
               <Link

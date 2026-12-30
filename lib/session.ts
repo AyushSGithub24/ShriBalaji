@@ -1,6 +1,7 @@
 // lib/session.ts
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
+import { findLinkedGoogleAccount } from "./google-identity";
 
 export async function getUserSession() {
   const cookieStore = await cookies();
@@ -15,6 +16,16 @@ export async function getUserSession() {
       userName: string;
       googleEmail?: string;
     };
+    if (
+      typeof decoded.userId === "string" &&
+      decoded.userId.startsWith("google:")
+    ) {
+      // Tokens issued before linking can still resolve to the same customer.
+      const linked = await findLinkedGoogleAccount(
+        decoded.userId.slice(7),
+      ).catch(() => undefined);
+      if (linked) return { userId: linked.id, userName: linked.name };
+    }
     return decoded;
   } catch (error) {
     // If the token is expired or invalid, return null

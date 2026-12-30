@@ -1,22 +1,32 @@
-import { Suspense } from "react";
 import Gallery from "./gallery";
 import Link from "next/link";
-export const metadata = { title: "Wall art & posters | Princorr" };
-export default function WallArt() {
+import { ArrowRight } from "lucide-react";
+
+export const metadata = { title: "Shop all wall art | Princorr" };
+
+export default async function WallArt({
+  searchParams,
+}: {
+  searchParams: Promise<{ collection?: string; q?: string }>;
+}) {
+  const { collection, q } = await searchParams;
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-28 pb-20">
-      <div className="flex items-center flex-wrap gap-5 justify-between mb-7">
+    <div className="discovery-shell discovery-index">
+      <div className="catalogue-intro catalogue-all">
         <div>
-          <span className="eyebrow">Princorr / Print + décor</span>
-          <h1 className="text-5xl font-bold tracking-tighter mt-2">Wall art</h1>
+          <h1>Shop all wall art</h1>
+          <p>
+            Browse individual prints and choose your material, size and finish.
+          </p>
         </div>
-        <Link className="pc-btn" href="/wallpaper/studio">
-          Build a wall ↗
+        <Link className="discovery-outline" href="/collections">
+          Browse by theme <ArrowRight size={17} />
         </Link>
       </div>
-      <Suspense fallback={<p>Loading prints…</p>}>
-        <Gallery />
-      </Suspense>
+      <Gallery
+        collection={typeof collection === "string" ? collection : undefined}
+        query={typeof q === "string" ? q : ""}
+      />
     </div>
   );
 }

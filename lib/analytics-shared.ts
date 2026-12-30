@@ -16,7 +16,7 @@ export const shopPath = z
   .string()
   .max(130)
   .regex(
-    /^\/$|^\/(?:wallpaper|product|awards|category|business-printing|featured)(?:\/[a-z0-9-]+)?$|^\/(?:shop|cart|checkout|contact)$/,
+    /^\/$|^\/(?:wallpaper|collections|product|awards|category|business-printing|featured)(?:\/[a-z0-9-]+)?$|^\/(?:shop|cart|checkout|contact|wall-sets)$/,
   );
 
 export const eventInput = attribution.extend({

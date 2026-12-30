@@ -3,6 +3,8 @@ import { z } from "zod";
 import { googleConfig } from "@/lib/google-login";
 import { generateAccessToken } from "@/lib/token";
 import { setCustomerCookie } from "@/lib/customer-cookie";
+import { getUserSession } from "@/lib/session";
+import { resolveGoogleIdentity } from "@/lib/google-identity";
 
 export async function GET(req: NextRequest) {
   const config = googleConfig();
@@ -19,11 +21,13 @@ export async function GET(req: NextRequest) {
   }
   const code = req.nextUrl.searchParams.get("code");
   const state = req.nextUrl.searchParams.get("state");
-  const [expected, verifier, destination] = (
+  const [expected, verifier, destination, linkId] = (
     req.cookies.get("princorrGoogle")?.value ?? ""
   ).split(".");
   const returnTo = destination === "track" ? "/track" : "/";
-  function loginError(status: "failed" | "cancelled") {
+  function loginError(
+    status: "failed" | "cancelled" | "link_required" | "link_mismatch",
+  ) {
     return redirect(
       "/login?google=" +
         status +
@@ -41,6 +45,8 @@ export async function GET(req: NextRequest) {
   if (req.nextUrl.searchParams.get("error") === "access_denied")
     return loginError("cancelled");
   if (!code) return loginError("failed");
+  if (linkId && (await getUserSession())?.userId !== linkId)
+    return loginError("link_required");
   try {
     const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
@@ -76,11 +82,25 @@ export async function GET(req: NextRequest) {
         name: z.string().optional(),
       })
       .parse(await accountResponse.json());
-    const token = generateAccessToken({
-      id: "google:" + account.sub,
-      name: account.name?.trim().slice(0, 100) || "Customer",
-      googleEmail: account.email,
-    });
+    const identity = await resolveGoogleIdentity(
+      account.sub,
+      account.email,
+      linkId || undefined,
+    );
+    if (
+      identity.outcome === "link_required" ||
+      identity.outcome === "link_mismatch"
+    )
+      return loginError(identity.outcome);
+    const token = generateAccessToken(
+      identity.outcome === "linked"
+        ? identity.account
+        : {
+            id: "google:" + account.sub,
+            name: account.name?.trim().slice(0, 100) || "Customer",
+            googleEmail: account.email,
+          },
+    );
     return setCustomerCookie(redirect(returnTo), token, config.origin);
   } catch {
     return loginError("failed");

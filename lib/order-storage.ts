@@ -94,7 +94,9 @@ export async function customerOrderHistory(
       )
       .slice(offset, offset + limit);
   const rows = await sql()`SELECT body FROM princorr_orders
-    WHERE body ->> 'customerAccountId' = ${accountId}
+    WHERE body ->> 'customerAccountId' IN (
+      ${accountId}, (SELECT 'google:' || google_subject FROM users WHERE id::text = ${accountId})
+    )
       AND (NOT (body ? 'payment') OR paid_at IS NOT NULL)
       AND (${filter}::text = 'all' OR (body ->> 'status' = 'Delivered') = (${filter}::text = 'past'))
     ORDER BY created_at DESC, id DESC LIMIT ${limit} OFFSET ${offset}`;
@@ -130,7 +132,9 @@ export async function customerDeliveryAddresses(
       'address-line2', coalesce(body #>> '{customer,address-line2}', '')
     ) AS address, max(created_at) AS last_used
     FROM princorr_orders
-    WHERE body ->> 'customerAccountId' = ${accountId}
+    WHERE body ->> 'customerAccountId' IN (
+      ${accountId}, (SELECT 'google:' || google_subject FROM users WHERE id::text = ${accountId})
+    )
       AND (NOT (body ? 'payment') OR paid_at IS NOT NULL)
     GROUP BY address
   ) AS addresses ORDER BY last_used DESC, address LIMIT ${limit}`;

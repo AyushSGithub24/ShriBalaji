@@ -25,6 +25,7 @@ const footerLinks = {
     { name: "Track order", href: "/track" },
     { name: "Shipping policy", href: "/shipping-policy" },
     { name: "Replacement policy", href: "/replacement-policy" },
+    { name: "Privacy policy", href: "/privacy-policy" },
   ],
 };
 

@@ -55,6 +55,7 @@ export const artGroups = [
   },
 ];
 export const collections = artGroups.flatMap((g) => g.groups);
+export const collectionLink = (slug: string) => "/collections/" + slug;
 export function artLink(id: number, m?: number, catalog = designs) {
   return (
     "/wallpaper/" +

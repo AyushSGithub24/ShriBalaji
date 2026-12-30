@@ -137,7 +137,7 @@ async function main() {
     await sql.transaction(
       schema
         .trim()
-        .split(/\n(?=CREATE |DO )/)
+        .split(/\n(?=CREATE |DO |ALTER )/)
         .map((statement) => q(statement)),
     );
   }
@@ -187,7 +187,11 @@ async function main() {
       throw Error("R2 copy did not match the source. Migration stopped.");
   }
   if (r2Only) {
-    console.log("Verified " + assets.size + " R2 objects against the local files. Neon and the active storage backend are unchanged.");
+    console.log(
+      "Verified " +
+        assets.size +
+        " R2 objects against the local files. Neon and the active storage backend are unchanged.",
+    );
     return;
   }
   const equal = isDeepStrictEqual;

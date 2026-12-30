@@ -126,7 +126,10 @@ export default function ShopAnalytics() {
   return (
     <aside className="analytics-consent" aria-label="Shop analytics">
       <p>
-        Allow anonymous shop analytics to help us improve browsing and checkout?
+        Allow anonymous shop analytics to help us improve browsing and checkout?{" "}
+        <a className="underline" href="/privacy-policy">
+          Privacy policy
+        </a>
       </p>
       <div>
         <button onClick={() => choose("decline")}>No thanks</button>

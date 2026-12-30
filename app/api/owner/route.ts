@@ -14,7 +14,16 @@ import { z } from "zod";
 import sharp from "sharp";
 import { designs } from "@/app/wallpaper/catalog";
 import { artGroups } from "@/app/wallpaper/collections";
-import { folder, file, read, save, secret, digest } from "@/lib/inventory";
+import {
+  folder,
+  file,
+  read,
+  save,
+  secret,
+  digest,
+  live,
+} from "@/lib/inventory";
+import { featuredPrintLimit } from "@/lib/featured-prints";
 const percent = z.number().int().min(1).max(90);
 const settings = z.object({
   rates: z.array(z.number().min(1).max(100000)).length(4),
@@ -110,6 +119,32 @@ export async function POST(req: NextRequest) {
       error("Another change was saved. Refresh and try again.", 409);
     if (action === "retry") return await notify((await req.json()).id);
     if (action === "status") return await progress(await req.json());
+    if (action === "featured-prints") {
+      const { featured, version } = z
+        .object({
+          version: z.number().int(),
+          featured: z.object({
+            title: z.string().trim().min(1).max(45),
+            enabled: z.boolean(),
+            items: z.array(z.string().min(1).max(100)).max(featuredPrintLimit),
+          }),
+        })
+        .parse(await req.json());
+      const data = await read();
+      if (data.version !== version) return conflict();
+      if (featured.enabled && !featured.items.length)
+        return error("Choose at least one print to show.");
+      const { designs } = await live(Promise.resolve(data));
+      if (
+        new Set(featured.items).size !== featured.items.length ||
+        featured.items.some(
+          (slug) => !designs.some((print) => print.slug === slug),
+        )
+      )
+        return error("Choose distinct prints from the wall-art catalogue.");
+      await save({ ...data, featuredPrints: featured });
+      return NextResponse.json(await read());
+    }
     if (action === "home") {
       const f = z
         .object({

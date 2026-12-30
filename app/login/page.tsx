@@ -31,6 +31,14 @@ export default function LoginPage() {
       );
     if (status === "cancelled")
       setServerError("Google sign-in was cancelled. You can try again.");
+    if (status === "link_required")
+      setServerError(
+        "Sign in with your Princorr email and password once, then choose the matching Google account to link them.",
+      );
+    if (status === "link_mismatch")
+      setServerError(
+        "Couldn’t link this Google account. Choose the Google account with the same email as your Princorr account.",
+      );
   }, []);
 
   // Initialize the form with Zod
@@ -62,7 +70,15 @@ export default function LoginPage() {
       }
 
       window.dispatchEvent(new Event("session-updated"));
-      const next = new URLSearchParams(window.location.search).get("next");
+      const query = new URLSearchParams(window.location.search);
+      const next = query.get("next");
+      if (
+        query.get("google") === "link_required" ||
+        query.get("google") === "link_mismatch"
+      ) {
+        window.location.assign("/api/auth/google?link=1&next=%2Ftrack");
+        return;
+      }
       router.push(next === "/track" ? "/track" : "/");
       router.refresh();
     } catch (error) {
@@ -185,6 +201,13 @@ export default function LoginPage() {
                 >
                   Continue with Google
                 </a>
+                <p className="text-sm text-muted-foreground">
+                  Learn how we handle account details in our{" "}
+                  <Link className="underline" href="/privacy-policy">
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
 
                 <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-sm text-muted-foreground">

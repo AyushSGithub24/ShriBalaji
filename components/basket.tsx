@@ -574,6 +574,15 @@ export default function Basket({
             <a href="/shipping-policy" target="_blank">
               Shipping policy
             </a>
+            {checkout && (
+              <>
+                {" "}
+                ·{" "}
+                <a href="/privacy-policy" target="_blank">
+                  Privacy policy
+                </a>
+              </>
+            )}
           </p>
         </aside>
       </form>

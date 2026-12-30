@@ -50,6 +50,9 @@ export default function Admin() {
         return;
       }
       set(d);
+      if (action === "featured-prints") {
+        say("Featured prints saved.");
+      }
       if (action === "home") {
         document.documentElement.dataset.palette = d.palette;
         say("Storefront saved. Refresh any open shop pages.");

@@ -6,6 +6,7 @@ import { presets, type Feature } from "@/lib/features";
 import { deviceId } from "@/components/device-files";
 import type { read } from "@/lib/inventory";
 import { ArrowUp, Plus } from "lucide-react";
+import FeaturedPrintsSettings from "./featured-prints";
 export default function HomeControls({
   data,
   busy,
@@ -48,6 +49,12 @@ export default function HomeControls({
           the brand colour.
         </p>
       </div>
+      <FeaturedPrintsSettings
+        saved={data.featuredPrints}
+        version={data.version}
+        busy={busy}
+        run={run}
+      />
       <div className="ops-grid">
         <div className="sheet">
           <div className="spread">

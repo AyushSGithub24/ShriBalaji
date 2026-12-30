@@ -12,6 +12,7 @@ import "./browse.css";
 import "./brand.css";
 import "./features.css";
 import "./sales-paths.css";
+import "./wall-discovery.css";
 import { storefrontInventory } from "@/lib/inventory";
 import "./commerce.css";
 import { live } from "@/lib/inventory";

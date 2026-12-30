@@ -42,3 +42,5 @@ CREATE TABLE IF NOT EXISTS users (
   created_at timestamp NOT NULL DEFAULT now(),
   updated_at timestamp NOT NULL DEFAULT now()
 );
+ALTER TABLE users ADD COLUMN IF NOT EXISTS google_subject text;
+CREATE UNIQUE INDEX IF NOT EXISTS princorr_users_google_subject ON users (google_subject);

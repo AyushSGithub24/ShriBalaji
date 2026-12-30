@@ -22,6 +22,7 @@ import {
   sizes,
 } from "../catalog";
 import { addItem } from "@/components/shop-bag";
+import { setMaterial, setSize, type WallSet } from "../sets";
 import "./editor.css";
 const steps = ["Room", "Layout", "Art", "Finish", "Review"];
 const rooms = ["Living room", "Bedroom", "Console", "Home corner"];
@@ -102,13 +103,25 @@ const start = {
 type Studio = typeof start;
 const source = (n: string | number) => (typeof n === "number" ? asset(n) : n);
 const clamp = (x: number, d: number) => Math.max(d / 2, Math.min(1 - d / 2, x));
-export default function Editor() {
+export default function Editor({ pack }: { pack?: WallSet }) {
   const { designs, rates, artGroups, collections } = useCatalog();
 
-  const [s, set] = useState(start),
+  const [s, set] = useState<Studio>(() =>
+      pack
+        ? {
+            ...start,
+            room: Number(pack.room.slice(-1)),
+            plan: 2,
+            shape: 0,
+            art: [...pack.ids, ...start.art.slice(pack.ids.length)],
+            mat: setMaterial,
+            size: setSize,
+          }
+        : start,
+    ),
     [past, back] = useState<Studio[]>([]),
     [future, forward] = useState<Studio[]>([]);
-  const [step, go] = useState(1),
+  const [step, go] = useState(pack ? 4 : 1),
     [pick, select] = useState(0),
     [all, together] = useState(true);
   const modal = useRef<HTMLDialogElement>(null),
@@ -122,7 +135,7 @@ export default function Editor() {
   const uploads = useRef<string[]>([]);
   useEffect(() => {
     const raw = new URLSearchParams(location.search).get("art");
-    if (raw !== null && designs[Number(raw)])
+    if (!pack && raw !== null && designs[Number(raw)])
       set({
         ...start,
         art: [Number(raw), ...start.art.slice(1)],

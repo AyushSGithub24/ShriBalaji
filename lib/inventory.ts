@@ -25,6 +25,7 @@ type Settings = {
 type Inventory = Settings & {
   palette?: string;
   features?: import("./features").Feature[];
+  featuredPrints?: import("./featured-prints").FeaturedPrintSettings;
   artEdits?: Record<
     string,
     { name: string; description: string; tags: string[] }

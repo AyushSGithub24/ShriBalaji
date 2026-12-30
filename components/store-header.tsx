@@ -39,15 +39,10 @@ export function Header({
           Princorr
         </Link>
         <ProductMenu list={list} groups={groups} />
-        <Link
-          href="/business-printing"
-          className="business-nav"
-          aria-label="Business & Event Printing"
-        >
-          <span>Business &amp; Event Printing</span>
-          <span>Business printing</span>
-        </Link>
         <div className="quick">
+          <Link href="/wallpaper">Wall art</Link>
+          <Link href="/collections">Collections</Link>
+          <Link href="/wall-sets">Poster sets</Link>
           <Link href="/wallpaper/studio">Wall studio</Link>
           <Link href="/track">Track order</Link>
         </div>

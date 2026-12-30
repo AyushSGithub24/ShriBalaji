@@ -234,7 +234,7 @@
     padding-top: 82px;
   }
   .proof-wrap {
-    position:static;
+    position: static;
     background: var(--background);
     margin-bottom: 16px;
   }
@@ -280,4 +280,49 @@
   .proof-wrap {
     position: static;
   }
+}
+.design-mode {
+  margin: 16px 0;
+}
+.print-choices.design-mode button {
+  flex: 1;
+  min-height: 44px;
+  justify-content: center;
+}
+.finished-print-upload {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--secondary);
+  margin-bottom: 18px;
+}
+.finished-print-upload label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+.finished-print-upload label:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.finished-print-file {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+.finished-print-file button {
+  flex-shrink: 0;
+  text-decoration: underline;
+}
+.finished-print-note {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
 }

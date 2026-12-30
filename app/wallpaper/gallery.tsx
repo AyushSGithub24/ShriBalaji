@@ -1,22 +1,36 @@
 "use client";
 import { useCatalog } from "@/components/live-catalog";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { artLink } from "./collections";
 import { asset, cost, money } from "./catalog";
-export default function Gallery() {
-  const params = useSearchParams();
-  const key = params.get("collection");
+export default function Gallery({
+  collection,
+  query = "",
+  hideCollectionHeading = false,
+}: {
+  collection?: string;
+  query?: string;
+  hideCollectionHeading?: boolean;
+}) {
   return (
     <Filtered
-      key={params.toString()}
-      collection={key}
-      q={params.get("q") || ""}
+      key={(collection ?? "") + ":" + query}
+      collection={collection}
+      q={query}
+      hideCollectionHeading={hideCollectionHeading}
     />
   );
 }
-function Filtered({ collection, q }: { collection: string | null; q: string }) {
+function Filtered({
+  collection,
+  q,
+  hideCollectionHeading,
+}: {
+  collection?: string;
+  q: string;
+  hideCollectionHeading: boolean;
+}) {
   const { designs, rates, artGroups, collections } = useCatalog();
   const [query, setQuery] = useState(q);
   const [selected, filter] = useState("");
@@ -31,7 +45,7 @@ function Filtered({ collection, q }: { collection: string | null; q: string }) {
   );
   return (
     <>
-      {active && (
+      {active && !hideCollectionHeading && (
         <div className="mb-5 flex items-center justify-between gap-3">
           <h2 className="text-2xl font-bold">
             {active.title} · {prints.length}

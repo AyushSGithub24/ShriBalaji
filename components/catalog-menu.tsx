@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import type { Listing } from "@/lib/store";
-import { artLink } from "@/app/wallpaper/collections";
+import { artLink, collectionLink } from "@/app/wallpaper/collections";
 import { asset } from "@/app/wallpaper/catalog";
 export default function CatalogMenu({
   list,
@@ -21,14 +21,13 @@ export default function CatalogMenu({
   groups: Record<string, string>;
 }) {
   const { designs, rates, artGroups, collections } = useCatalog();
-  const [open, setOpen] = useState<"products" | "art" | null>(null);
+  const [open, setOpen] = useState(false);
   const [group, setGroup] = useState(0),
     [row, setRow] = useState(0),
     [query, search] = useState(""),
     [page, setPage] = useState(0);
   const panel = useRef<HTMLDivElement>(null),
-    allBtn = useRef<HTMLButtonElement>(null),
-    artBtn = useRef<HTMLButtonElement>(null);
+    allBtn = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const departments = Object.keys(groups);
   const art = group < artGroups.length;
@@ -48,25 +47,20 @@ export default function CatalogMenu({
           image: asset("small" + i),
         }))
       : list.filter((p) => p.section === dept).slice(0, 3);
-  const url = art
-    ? "/wallpaper?collection=" + selected?.slug
-    : dept === "prints"
-      ? "/wallpaper"
-      : "/category/" + dept;
   function cancel() {
     if (timer.current) clearTimeout(timer.current);
   }
   function close() {
     cancel();
-    setOpen(null);
+    setOpen(false);
   }
-  function show(type: "art" | "products") {
+  function show() {
     cancel();
-    setGroup(type === "art" ? 0 : artGroups.length);
+    setGroup(0);
     setRow(0);
     setPage(0);
     search("");
-    setOpen(type);
+    setOpen(true);
   }
   function change(i: number) {
     if (i !== group) {
@@ -78,17 +72,12 @@ export default function CatalogMenu({
     if (!open) return;
     function outside(e: Event) {
       const t = e.target as Node;
-      if (
-        !panel.current?.contains(t) &&
-        !allBtn.current?.contains(t) &&
-        !artBtn.current?.contains(t)
-      )
-        close();
+      if (!panel.current?.contains(t) && !allBtn.current?.contains(t)) close();
     }
     function escape(e: KeyboardEvent) {
       if (e.key === "Escape") {
         close();
-        (open === "art" ? artBtn : allBtn).current?.focus();
+        allBtn.current?.focus();
       }
     }
     document.addEventListener("pointerdown", outside);
@@ -103,34 +92,31 @@ export default function CatalogMenu({
       window.removeEventListener("popstate", close);
     };
   }, [open]);
-  const triggers = (type: "products" | "art") => ({
-    "aria-expanded": open === type,
+  const triggers = {
+    "aria-expanded": open,
     "aria-controls": "mega-shop",
-    onClick: () => (open === type ? close() : show(type)),
+    onClick: () => (open ? close() : show()),
     onMouseEnter: () => {
       cancel();
       if (
         window.matchMedia("(hover:hover) and (min-width:801px)").matches &&
-        open !== type
+        !open
       )
-        timer.current = setTimeout(() => show(type), 180);
+        timer.current = setTimeout(show, 180);
     },
     onMouseLeave: cancel,
-  });
+  };
   return (
     <>
       <button
-        {...triggers("products")}
+        {...triggers}
         ref={allBtn}
         className="all-link"
-        aria-label="Browse all products"
+        aria-label="Explore"
       >
         <Menu size={22} />
-        <span>All products</span>
+        <span>Explore</span>
         <ChevronDown size={15} />
-      </button>
-      <button {...triggers("art")} ref={artBtn} className="wall-trigger">
-        Wall art <ChevronDown size={15} />
       </button>
       {open && (
         <>
@@ -166,7 +152,7 @@ export default function CatalogMenu({
                 aria-label="Close menu"
                 onClick={() => {
                   close();
-                  (open === "art" ? artBtn : allBtn).current?.focus();
+                  allBtn.current?.focus();
                 }}
               >
                 <X size={21} />
@@ -236,28 +222,28 @@ export default function CatalogMenu({
                       ? artGroups[group].groups.map((x) => x.title)
                       : Object.values(groups)
                     ).map((t, i) => (
-                      <button
+                      <Link
                         key={t}
-                        aria-pressed={row === i}
+                        className="mega-category-link"
+                        data-highlighted={row === i}
+                        href={
+                          art
+                            ? collectionLink(artGroups[group].groups[i].slug)
+                            : departments[i] === "prints"
+                              ? "/wallpaper"
+                              : "/category/" + departments[i]
+                        }
                         onPointerEnter={(e) => {
                           if (e.pointerType === "mouse") setRow(i);
                         }}
-                        onClick={(event) => {
-                          setRow(i);
-                          event.currentTarget.scrollIntoView({
-                            block: "nearest",
-                            inline: "nearest",
-                          });
-                        }}
+                        onFocus={() => setRow(i)}
+                        onClick={close}
                       >
                         {t}
-                      </button>
+                        <ArrowRight aria-hidden="true" size={15} />
+                      </Link>
                     ))}
                   </div>
-                  <Link href={url} onClick={close}>
-                    Explore {art ? selected?.title : groups[dept]}{" "}
-                    <ArrowRight size={15} />
-                  </Link>
                 </div>
                 <div className="mega-feature">
                   <strong>
@@ -280,6 +266,12 @@ export default function CatalogMenu({
               </div>
             )}
             <div className="mega-foot">
+              <Link href="/collections" onClick={close}>
+                All collections
+              </Link>
+              <Link href="/wall-sets" onClick={close}>
+                Poster sets
+              </Link>
               <Link href="/shop" onClick={close}>
                 Shop all products
               </Link>
